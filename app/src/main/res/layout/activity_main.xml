@@ -6,7 +6,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="?attr/colorSurface"
     tools:context=".MainActivity"
 >
     <LinearLayout
@@ -17,14 +17,14 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:background="@color/orange"
+        android:background="?attr/colorSurfaceContainer"
     >
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:padding="16dp"
             android:text="@string/heading"
-            android:textColor="@color/white"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="20sp"
             android:textStyle="bold"
         />
@@ -38,7 +38,7 @@
         android:paddingHorizontal="16dp"
         android:paddingTop="12dp"
         android:text="@string/zero"
-        android:textColor="#AAAAAA"
+        android:textColor="?attr/colorOnSurfaceVariant"
         android:textSize="24sp"
         app:layout_constraintTop_toBottomOf="@id/topbar"
         app:layout_constraintStart_toStartOf="parent"
@@ -48,11 +48,11 @@
         android:id="@+id/display"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:gravity="end|top"
+        android:gravity="end|bottom"
         android:paddingHorizontal="16dp"
         android:paddingBottom="16dp"
         android:text="@string/zero"
-        android:textColor="@color/white"
+        android:textColor="?attr/colorOnSurface"
         android:textSize="64sp"
         app:layout_constraintTop_toBottomOf="@id/expr"
         app:layout_constraintBottom_toTopOf="@id/keypad"
@@ -74,22 +74,22 @@
     >
         <Button
             android:id="@+id/button_ac"
-            style="@style/CalcBtn.Orange"
+            style="@style/CalcBtn.Operator"
             android:text="@string/button_ac"
             />
         <Button
             android:id="@+id/button_bksp"
-            style="@style/CalcBtn.Orange"
+            style="@style/CalcBtn.Operator"
             android:text="@string/button_bksp"
             />
         <Button
             android:id="@+id/button_mod"
-            style="@style/CalcBtn.Orange"
+            style="@style/CalcBtn.Operator"
             android:text="@string/button_mod"
             />
         <Button
             android:id="@+id/button_mul"
-            style="@style/CalcBtn.Orange"
+            style="@style/CalcBtn.Operator"
             android:text="@string/button_mul"
             />
 
@@ -110,7 +110,7 @@
             />
         <Button
             android:id="@+id/button_div"
-            style="@style/CalcBtn.Orange"
+            style="@style/CalcBtn.Operator"
             android:text="@string/button_div"
             />
 
@@ -131,7 +131,7 @@
             />
         <Button
             android:id="@+id/button_minus"
-            style="@style/CalcBtn.Orange"
+            style="@style/CalcBtn.Operator"
             android:text="@string/button_minus"
             />
 
@@ -152,7 +152,7 @@
             />
         <Button
             android:id="@+id/button_plus"
-            style="@style/CalcBtn.Orange"
+            style="@style/CalcBtn.Operator"
             android:text="@string/button_plus"
             />
 
@@ -173,7 +173,7 @@
             />
         <Button
             android:id="@+id/button_eql"
-            style="@style/CalcBtn.Orange"
+            style="@style/CalcBtn.Equals"
             android:text="@string/button_eql"
             />
 

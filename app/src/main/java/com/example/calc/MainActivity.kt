@@ -1,16 +1,15 @@
 package com.example.calc
 
-import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.TextView
-import androidx.activity.SystemBarStyle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.color.DynamicColors
 
 class MainActivity : AppCompatActivity() {
 
@@ -20,13 +19,12 @@ class MainActivity : AppCompatActivity() {
     private var firstOperand: Double? = null
     private var pendingOp: String? = null
     private var resetOnNextDigit = false
+    private var limitToast: Toast? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(ContextCompat.getColor(this, R.color.orange)),
-            navigationBarStyle = SystemBarStyle.dark(Color.BLACK)
-        )
+        DynamicColors.applyToActivityIfAvailable(this)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
         val topbar = findViewById<View>(R.id.topbar)
@@ -76,11 +74,17 @@ class MainActivity : AppCompatActivity() {
         if (resetOnNextDigit && pendingOp == null) {
             expression.text = ""
         }
+        if (!resetOnNextDigit && currentInput != "0" && currentInput.count { it.isDigit() } >= 15) {
+            limitToast?.cancel()
+            limitToast = Toast.makeText(this, "Maximum 15 digits allowed", Toast.LENGTH_SHORT)
+            limitToast?.show()
+            return
+        }
         currentInput = if (resetOnNextDigit || currentInput == "0") {
             resetOnNextDigit = false
             digit
         } else {
-            currentInput+digit
+            currentInput + digit
         }
         display.text = currentInput
     }
@@ -148,7 +152,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun onBackspace() {
-        if (resetOnNextDigit && pendingOp != null) return
+        if (resetOnNextDigit && pendingOp != null) {
+            pendingOp = null
+            firstOperand = null
+            resetOnNextDigit = false
+            expression.text = ""
+            return
+        }
         if (resetOnNextDigit && pendingOp == null) {
             resetOnNextDigit = false
             expression.text = ""
