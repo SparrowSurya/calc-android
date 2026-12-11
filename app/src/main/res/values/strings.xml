@@ -5,7 +5,7 @@
     <!--- Keypad buttons -->
     <string name="button_ac">AC</string>
     <string name="button_bksp">⌫</string>
-    <string name="button_percent">%</string>
+    <string name="button_mod">%</string>
     <string name="button_mul">*</string>
     <string name="button_7">7</string>
     <string name="button_8">8</string>
@@ -23,4 +23,7 @@
     <string name="button_0">0</string>
     <string name="button_plus_minus">±</string>
     <string name="button_eql">=</string>
+
+    <!--- Default values -->
+    <string name="zero">0</string>
 </resources>

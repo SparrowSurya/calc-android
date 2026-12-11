@@ -26,14 +26,7 @@ local.properties
 
 # Android Studio / IntelliJ IDEA
 *.iml
-.idea/caches/
-.idea/libraries/
-.idea/modules.xml
-.idea/workspace.xml
-.idea/navEditor.xml
-.idea/assetWizardSettings.xml
-.idea/deploymentTargetSelector.xml
-.idea/*.name
+.idea/
 
 # Native / NDK
 .externalNativeBuild/
